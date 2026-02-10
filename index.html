@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever Love Gate</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;font-family:'Poppins',sans-serif;
+  background:linear-gradient(120deg,#ff6a88,#ff99ac,#ffd6e8);
+  background-size:300% 300%;animation:bgMove 8s ease infinite;
+  color:#fff;text-align:center;overflow-x:hidden
+}
+@keyframes bgMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+.main{display:none;padding:40px}
+h1{font-family:'Great Vibes',cursive;font-size:3.5rem}
+p{font-size:1.2rem}
+
+button{
+  padding:12px 30px;border-radius:25px;border:none;
+  font-size:16px;cursor:pointer;margin:15px;
+  background:linear-gradient(45deg,#ff0844,#ffb199);color:#fff
+}
+
+/* LOCK */
+.lock-screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ff416c,#ff4b2b);z-index:10}
+.lock-box{background:rgba(255,255,255,.25);padding:35px;border-radius:30px;max-width:430px;backdrop-filter:blur(18px)}
+input{padding:12px;width:80%;border-radius:20px;border:none;text-align:center}
+
+/* SHAKE */
+@keyframes shake{0%{transform:translateX(0)}25%{transform:translateX(-10px)}50%{transform:translateX(10px)}75%{transform:translateX(-10px)}100%{transform:translateX(0)}}
+.shake{animation:shake .4s}
+
+/* HEARTS */
+.heart{position:fixed;bottom:-20px;animation:rise 10s linear infinite;opacity:.8}
+@keyframes rise{to{transform:translateY(-120vh);opacity:0}}
+
+video{width:90%;max-width:700px;border-radius:25px;box-shadow:0 0 40px rgba(255,255,255,.4)}
+.no{background:linear-gradient(45deg,#ff1744,#ff8a80);position:relative}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<!-- LOCK -->
+<div class="lock-screen" id="lock">
+  <div class="lock-box" id="lockBox">
+    <h1>Secret Question 💖</h1>
+    <p>What is the maximum count that your husband loves you in a single day?</p>
+    <input type="number" id="pass">
+    <br><button onclick="unlock()">Unlock ❤️</button>
+   <div class="timer" id="lockTimer">Time left: 45s</div>
+    <div class="timer" id="attempts">Attempts left: 3</div>
+  </div>
+</div>
+
+<!-- WELCOME -->
+<div class="main" id="page0">
+  <h1>Welcome Aashika ❤️</h1>
+  <p>You unlocked this world with love.</p>
+  <button onclick="nextPage()">Start 💖</button>
+</div>
+
+<!-- PROMISE PAGES -->
+<div class="main" id="page1"><h1>Promise 1 💍</h1><p>I promise to stand by you in every storm and sunshine.</p><button onclick="nextPage()">Next ➡️</button></div>
+<div class="main" id="page2"><h1>Promise 2 💖</h1><p>I promise to respect your heart, your dreams, and your feelings.</p><button onclick="nextPage()">Next ➡️</button></div>
+<div class="main" id="page3"><h1>Promise 3 ❤️</h1><p>I promise to choose you every single day, no matter what.</p><button onclick="nextPage()">Next ➡️</button></div>
+<div class="main" id="page4"><h1>Promise 4 💞</h1><p>I promise honesty, loyalty, and endless support.</p><button onclick="nextPage()">Next ➡️</button></div>
+<div class="main" id="page5"><h1>Promise 5 💕</h1><p>I promise to grow old with you, hand in hand, forever.</p><button onclick="nextPage()">Next ➡️</button></div>
+
+<!-- QUESTION -->
+<div class="main" id="page6">
+  <h1>One Last Question 💖</h1>
+  <p>Will you promise to be mine forever?</p>
+  <button onclick="yes()">YES 💍</button>
+  <button class="no" id="no">NO 😏</button>
+</div>
+
+<!-- VIDEO -->
+<div class="main" id="page7">
+  <h1>Forever Starts Now 💖</h1>
+  <video controls autoplay>
+    <source src="love.mp4" type="video/mp4">
+  </video>
+</div>
+
+<script>
+let timeLeft = 45;
+  let attempts = 3;
+  const tEl = document.getElementById('lockTimer');
+  const aEl = document.getElementById('attempts');
+  const box = document.getElementById('lockBox');
+
+  const countdown = setInterval(() => {
+    timeLeft--;
+    tEl.textContent = 'Time left: ' + timeLeft + 's';
+    if (timeLeft <= 0) tEl.textContent = 'Hurry up my wife ❤️';
+  }, 1000);
+let current=0;
+
+function unlock(){
+  if(document.getElementById('pass').value==='8'){
+    document.getElementById('lock').style.display='none';
+    document.getElementById('page0').style.display='block';
+  }else{
+    const box=document.getElementById('lockBox');
+    box.classList.add('shake');
+    setTimeout(()=>box.classList.remove('shake'),400);
+    if(navigator.vibrate) navigator.vibrate([200,100,200]);
+  }
+}
+
+function nextPage(){
+  document.getElementById('page'+current).style.display='none';
+  current++;
+  document.getElementById('page'+current).style.display='block';
+}
+
+function yes(){
+  document.getElementById('page6').style.display='none';
+  document.getElementById('page7').style.display='block';
+}
+
+const no=document.getElementById('no');
+if(no){
+  no.addEventListener('mouseenter',()=>{
+    no.style.left=Math.random()*200-100+'px';
+    no.style.top=Math.random()*200-100+'px';
+  });
+}
+
+/* HEARTS */
+setInterval(()=>{
+  const h=document.createElement('div');
+  h.className='heart';h.textContent='❤️';
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=15+Math.random()*25+'px';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),10000);
+},350);
+</script>
+
+</body>
+</html>
